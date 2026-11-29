@@ -514,7 +514,9 @@ ZOMBIXUP UI REFERENCE
 
 
   main { padding-bottom:calc(104px + env(safe-area-inset-bottom)); }
-  .app-bottom-nav{position:fixed;z-index:100;bottom:calc(8px + env(safe-area-inset-bottom));left:10px;right:10px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:8px 5px;background:rgba(20,20,20,.97);border:1px solid #353535;border-radius:18px;box-shadow:0 10px 35px #0009;backdrop-filter:blur(16px)}
+  body.admin-panel-active main{padding-bottom:20px!important}
+  body.admin-panel-active .app-bottom-nav{display:none!important}
+  .app-bottom-nav{position:fixed;z-index:100;bottom:calc(8px + env(safe-area-inset-bottom));left:10px;right:10px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:8px 5px;background:rgba(20,20,20,.97);border:1px solid #353535;border-radius:18px;box-shadow:0 10px 35px #0009;backdrop-filter:blur(16px)}
   .app-bottom-nav button{min-width:0;border:0;background:transparent;color:#aaa;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px 1px;border-radius:12px;cursor:pointer;font:inherit}
   .app-bottom-nav button>span{font-size:20px;line-height:1.15}.app-bottom-nav button small{font-size:10px;white-space:nowrap}.app-bottom-nav button.active{color:#fff;background:#ffffff12}.app-bottom-nav button.active>span{filter:drop-shadow(0 0 5px #fff5)}
   .market-hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px;margin:10px 0 14px;background:linear-gradient(120deg,#252525,#111);min-height:116px;touch-action:pan-y}
@@ -706,6 +708,44 @@ ZOMBIXUP UI REFERENCE
 .bp-quest-channel-link:hover{text-decoration:underline}
 .bp-quest-channel .bp-progress span{background:linear-gradient(90deg,#2cbb88,#78e0b5)}
 
+
+
+/* ZombixUP visual refinement — consistent depth, spacing and player showcase */
+:root{--z-card-shadow:0 12px 34px #0002;--z-soft-shadow:0 5px 18px #0002}
+body{background-image:radial-gradient(ellipse at 12% -8%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 42%),radial-gradient(ellipse at 100% 30%,#5b67a00c,transparent 38%)}
+#content{padding-top:clamp(10px,2.4vw,18px)}
+#content>.card,.admin-content>.card,.bp-shell>.card{border-color:color-mix(in srgb,var(--line) 78%,var(--accent) 22%);box-shadow:var(--z-soft-shadow);backdrop-filter:blur(8px)}
+.card{transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.card h2,.card h3{letter-spacing:-.025em}
+.btn{box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 14%,transparent);transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+.btn:hover:not(:disabled){filter:brightness(1.06);box-shadow:0 7px 18px color-mix(in srgb,var(--accent) 20%,transparent)}
+.btn:active:not(:disabled){transform:scale(.975)}
+input,select,textarea{transition:border-color .16s ease,box-shadow .16s ease}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent)}
+.app-bottom-nav{backdrop-filter:blur(18px);background:color-mix(in srgb,var(--card) 88%,transparent);border-top:1px solid color-mix(in srgb,var(--line) 70%,var(--accent) 30%);box-shadow:0 -8px 28px #0002}
+.app-bottom-nav button{transition:background .16s ease,color .16s ease,transform .16s ease}
+.app-bottom-nav button:active{transform:translateY(1px) scale(.97)}
+.leaderboard-row,.market-card,.bp-quest-card,.bp-level-card{transition:border-color .18s ease,background .18s ease,transform .18s ease}
+.leaderboard-row:hover,.market-card:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.top-player-profile-modal{width:min(520px,100%);margin:0 auto;padding-top:24px}
+.top-player-showcase-card{width:100%;aspect-ratio:1.72/1;min-height:220px;border-radius:20px!important;border:1px solid #ffffff55!important;box-shadow:0 22px 65px #0008,0 0 0 1px #ffffff12 inset!important;background-color:#171b28!important}
+.top-player-showcase-card:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(115deg,#070a13c9 0%,#10152166 48%,#080b15a8 100%);pointer-events:none}
+.top-player-card-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#05081125 0%,transparent 42%,#050811a8 100%);pointer-events:none}
+.top-player-showcase-content{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(14px,4vw,22px);color:#fff;min-width:0}
+.top-player-showcase-head{display:flex;align-items:center;gap:clamp(10px,3vw,18px);min-width:0}
+.top-player-showcase-head .skin-avatar,.top-player-showcase-head .avatar,.top-player-showcase-head img.avatar{width:clamp(54px,15vw,82px)!important;height:clamp(54px,15vw,82px)!important;flex:0 0 clamp(54px,15vw,82px)!important;border:2px solid #ffffffbd;box-shadow:0 5px 22px #0008}
+.top-player-showcase-identity{min-width:0;display:grid;gap:5px;text-shadow:0 2px 8px #0009}
+.top-player-showcase-identity h2{margin:0!important;font-size:clamp(18px,5vw,27px)!important;line-height:1.1!important;color:#fff!important;overflow-wrap:anywhere}
+.top-player-showcase-identity>span{font-size:11px;color:#ffffffc9;font-weight:700;letter-spacing:.04em}
+.top-player-card-role{justify-self:start;padding:4px 8px;border:1px solid #ffffff65;border-radius:99px;background:#ffffff20;color:#fff;font-size:9px;font-weight:950;letter-spacing:.08em}
+.top-player-showcase-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:auto;padding-top:15px}
+.top-player-showcase-stats>div{min-width:0;padding:8px 9px;border:1px solid #ffffff35;border-radius:11px;background:#05091470;backdrop-filter:blur(8px)}
+.top-player-showcase-stats small{display:block;color:#ffffffa8;font-size:8px;font-weight:900;letter-spacing:.11em;margin-bottom:4px}
+.top-player-showcase-stats b{display:block;color:#fff;font-size:clamp(10px,2.9vw,14px);font-weight:950;overflow-wrap:anywhere;text-shadow:0 1px 5px #0008}
+.top-player-showcase-footer{display:flex;justify-content:space-between;gap:10px;padding-top:9px;color:#ffffff91;font-size:8px;font-weight:950;letter-spacing:.18em}
+.top-player-card-close{top:0!important;right:0!important;width:32px!important;height:32px!important;background:#161b28!important;color:#fff!important;border-color:#ffffff30!important;box-shadow:0 4px 14px #0005}
+@media(max-width:390px){.top-player-showcase-card{min-height:190px}.top-player-showcase-content{padding:12px}.top-player-showcase-stats{gap:5px}.top-player-showcase-stats>div{padding:7px 6px}.top-player-showcase-stats b{font-size:10px}}
+
 </style>
 </head>
 <body>
@@ -780,6 +820,7 @@ ZOMBIXUP UI REFERENCE
   <nav class="app-bottom-nav" id="app-bottom-nav" aria-label="Основная навигация">
     <button data-bottom-tab="home" onclick="go('home')"><span>⌂</span><small>Главная</small></button>
     <button data-bottom-tab="games" onclick="go('games')"><span>🎮</span><small>Игры</small></button>
+    <button data-bottom-tab="battlepass" onclick="go('battlepass')"><span>🏆</span><small>Батлпасс</small></button>
     <button data-bottom-tab="market" onclick="go('market')"><span>🛒</span><small>Маркет</small></button>
     <button data-bottom-tab="inventory" onclick="go('inventory')"><span>🎒</span><small>Инвентарь</small></button>
     <button data-bottom-tab="profile" onclick="go('profile')"><span>👤</span><small>Профиль</small></button>
@@ -901,7 +942,7 @@ updateAppLoader(34, 'Проверка авторизации', TG_USER && TG_INI
 let autoTelegramStarted = false;
 let REFERRAL_INFO = null, REFERRAL_INFO_LOADING_FOR = null;
 
-let CURRENT_ID = null, CURRENT_PASS = null, CURRENT_AUTH_MODE = '', CURRENT_ROLE = 'player', profileRef = null, profile = null;
+let CURRENT_ID = null, CURRENT_PASS = null, CURRENT_TEST_SESSION_TOKEN = '', CURRENT_AUTH_MODE = '', CURRENT_ROLE = 'player', profileRef = null, profile = null;
 const WORKER_URL = 'https://strike-arena-kv.mirikpirik2009.workers.dev';
 function formatApiError(data, status, fallback) {
   const code = String(data?.code || `HTTP_${status || 0}`);
@@ -923,11 +964,12 @@ async function workerRequest(path, payload = {}) {
   if (!CURRENT_ID) throw new Error('Аккаунт не выбран. Выполните вход заново.');
   if (authMode === 'telegram' && !TG_INIT_DATA) throw new Error('Telegram initData отсутствует. Закройте Mini App и откройте его через бота.');
   const requestPassword = isTestAccount ? testPassword : String(CURRENT_PASS || '');
-  if (authMode !== 'telegram' && requestPassword.length < 6) throw new Error('Сессия входа истекла. Выйдите и войдите заново через форму ID и пароля или тестовый вход.');
+  if (authMode !== 'telegram' && requestPassword.length < 6 && !CURRENT_TEST_SESSION_TOKEN) throw new Error('Сессия входа истекла. Выйдите и войдите заново через форму ID и пароля или тестовый вход.');
   if (WORKER_URL.includes('YOUR-WORKER')) throw new Error('Укажи URL Cloudflare Worker в WORKER_URL в index.html');
   const authPayload = authMode === 'telegram' ? {initData:TG_INIT_DATA} : {authId:String(CURRENT_ID),password:requestPassword};
   const sandboxAuthPayload = path === '/api/sandbox/bind' && SANDBOX_UID && SANDBOX_ID_TOKEN ? {sandboxUid:SANDBOX_UID, sandboxIdToken:SANDBOX_ID_TOKEN} : {};
-  const response = await fetch(WORKER_URL + path, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({...payload, ...sandboxAuthPayload, ...authPayload}) });
+  const testSessionPayload = isTestAccount && CURRENT_TEST_SESSION_TOKEN ? {testSessionToken:CURRENT_TEST_SESSION_TOKEN} : {};
+  const response = await fetch(WORKER_URL + path, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({...payload, ...sandboxAuthPayload, ...authPayload, ...testSessionPayload}) });
   const data = await response.json().catch(() => ({}));
   if (!response.ok || !data.ok) throw new Error(formatApiError(data, response.status, 'Ошибка серверной операции'));
   return data;
@@ -1235,6 +1277,7 @@ async function doTestAuth() {
       throw new Error(formatApiError(data, response.status, 'Не удалось войти в тестовый аккаунт'));
     }
     CURRENT_ID = '10000000';
+    CURRENT_TEST_SESSION_TOKEN = String(data.sessionToken || '');
     CURRENT_AUTH_MODE = 'password';
     CURRENT_ROLE = String(data.role || 'admin');
     CURRENT_PASS = password;
@@ -1454,7 +1497,13 @@ async function checkLaunchSubscription(){
   const old=document.getElementById('subscription-gate-screen');if(old)old.remove();
   const renderGate=(r={},error='')=>{
     const canSkip=!!r.canSkip||canSkipLaunchSubscription();
-    const channelLink=String(r.channelLink||'https://t.me/').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    let rawChannelLink=String(r.channelLink||'').trim();
+    const channelId=String(r.channelId||'').trim();
+    if(!rawChannelLink || /^https:\/\/(?:t\.me|telegram\.me)\/?$/i.test(rawChannelLink)){
+      const publicName=channelId.replace(/^@/,'').trim();
+      rawChannelLink=/^[A-Za-z0-9_]{5,}$/.test(publicName)?`https://t.me/${publicName}`:'https://t.me/';
+    }
+    const channelLink=rawChannelLink.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
     const wrap=document.createElement('div');wrap.id='subscription-gate-screen';
     wrap.style.cssText='position:fixed;inset:0;z-index:100000;background:rgba(5,9,16,.96);backdrop-filter:blur(14px);display:grid;place-items:center;padding:20px;color:#fff;overflow:auto';
     wrap.innerHTML=`<div style="width:min(100%,440px);text-align:left;background:linear-gradient(155deg,#1b2939,#111a27 68%);border:1px solid #ffffff20;border-radius:24px;padding:26px;box-shadow:0 28px 90px #000b;box-sizing:border-box"><div style="width:58px;height:58px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(135deg,#268bd2,#2464bd);font-size:30px;margin-bottom:18px">📢</div><div style="font-size:11px;letter-spacing:1.5px;font-weight:900;color:#6db9f5;text-transform:uppercase">ZombixUP • новости проекта</div><h2 style="font-size:25px;line-height:1.15;margin:9px 0 12px">Подпишитесь на наш канал</h2><p style="color:#c1ccda;line-height:1.6;margin:0 0 16px">Чтобы продолжить, подпишитесь на официальный Telegram-канал ZombixUP.</p><div style="padding:15px 16px;border-radius:15px;background:#ffffff09;border:1px solid #ffffff12;margin:0 0 18px"><div style="font-weight:800;margin-bottom:7px">Что публикуем в канале</div><div style="display:grid;gap:8px;color:#c3cedb;font-size:13px;line-height:1.4"><div>• Важные объявления и новости проекта</div><div>• Обновления приложения и новые функции</div><div>• Информация о событиях, наградах и изменениях</div><div>• Технические уведомления и сроки обслуживания</div></div></div><a href="${channelLink}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:9px;padding:14px;border-radius:13px;background:#2797df;color:#fff;text-decoration:none;font-weight:900;box-shadow:0 8px 24px #1688d844">Открыть канал в Telegram <span aria-hidden="true">↗</span></a><button id="subscription-check-btn" style="width:100%;padding:14px;border:0;border-radius:13px;background:#31c48d;color:#071b14;font-weight:900;margin-top:10px;cursor:pointer" onclick="retryLaunchSubscription()">Я подписался — проверить</button>${canSkip?'<button id="subscription-skip-btn" style="width:100%;padding:12px;border:1px solid #ffffff25;border-radius:13px;background:#ffffff0b;color:#e4ebf5;font-weight:800;margin-top:9px;cursor:pointer" onclick="skipLaunchSubscription()">Пропустить</button>':''}<p id="subscription-gate-status" style="font-size:12px;color:${error?'#ff9b9b':'#9eacbd'};line-height:1.45;margin:13px 0 0">${error?String(error).replace(/[<>&]/g,''): 'После подписки вернитесь сюда и нажмите «Я подписался — проверить».'}</p></div>`;
@@ -1704,6 +1753,7 @@ function go(tab) {
   if(tab!=='admin') stopAdminLogAutoRefresh();
   if(tab!=='games'&&GAME_COUNT_POLL){clearInterval(GAME_COUNT_POLL);GAME_COUNT_POLL=null;}
   CURRENT_TAB = tab;
+  document.body.classList.toggle('admin-panel-active', tab==='admin');
   if(tab==='battlepass'){ BP_STATE=null; if(BP_LOADING) BP_REFRESH_PENDING=true; }
   activateWindowData(tab);
   // При каждом открытии игры перечитываем серверную сессию: это восстанавливает активный забег после возврата на вкладку.
@@ -2417,7 +2467,11 @@ function openTopPlayerCard(playerId){
   const cardFrame=(COSMETIC_PLAYER_CARDS||[]).find(x=>String(x.id)===frameId)||null;
   const role=String(user.role||ROLES[id]||'player');
   const roleLabel=role==='admin'?'АДМИНИСТРАТОР':role==='moderator'?'МОДЕРАТОР':'';
-  marketOpenModal(`<div class="top-player-card-modal"><button class="top-player-card-close" onclick="marketCloseModal()" aria-label="Закрыть">✕</button><div class="profile-player-card top-player-public-card" style="${esc(playerProfileCardStyle(card))}">${playerProfileCardFrame(cardFrame)}<div class="profile-player-card-content"><div class="top-player-card-main">${skinAvatarHTML(id,name,72,photo)}<div><h2>${esc(name)}</h2><span>Telegram ID: ${esc(id)}</span>${roleLabel?`<em>${roleLabel}</em>`:''}</div></div><div class="top-player-card-foot"><span>ZombixUP · Карточка игрока</span><span>Игрок</span></div></div></div></div>`);
+  const balance=Number(user.balance)||0;
+  const bonus=Number(user.bonusBalance)||0;
+  const rank=(HOME_TOP_SPENDERS||[]).findIndex(x=>String(x.id||'')===id)+1;
+  const cardRole=roleLabel?`<span class="top-player-card-role">${roleLabel}</span>`:'';
+  marketOpenModal(`<div class="top-player-card-modal top-player-profile-modal"><button class="top-player-card-close" onclick="marketCloseModal()" aria-label="Закрыть">✕</button><div class="profile-player-card top-player-public-card top-player-showcase-card" style="${esc(playerProfileCardStyle(card))}">${playerProfileCardFrame(cardFrame)}<div class="top-player-card-shade"></div><div class="top-player-showcase-content"><div class="top-player-showcase-head">${skinAvatarHTML(id,name,76,photo)}<div class="top-player-showcase-identity"><h2>${esc(name)}</h2><span>ID ${esc(id)}</span>${cardRole}</div></div><div class="top-player-showcase-stats"><div><small>БАЛАНС</small><b>🪙 ${balance.toLocaleString('ru-RU')}</b></div><div><small>БОНУСЫ</small><b>✨ ${bonus.toLocaleString('ru-RU')}</b></div><div><small>ПОЗИЦИЯ</small><b>${rank?'#'+rank:'—'}</b></div></div><div class="top-player-showcase-footer"><span>ZOMBIXUP</span><span>PLAYER CARD</span></div></div></div></div>`);
 }
 
 function topRewardLabel(reward){
@@ -3508,7 +3562,7 @@ window.addEventListener('message',function(e){var d=e.data;if(!d)return;if(d.typ
 /* Cosmetics window with separate avatar-frame and player-card-background sections. */
 .cosmetics-modal-backdrop{position:fixed;inset:0;z-index:10030;display:flex;align-items:center;justify-content:center;padding:14px;background:#000b;backdrop-filter:blur(8px)}.cosmetics-modal{width:min(720px,100%);max-height:min(88dvh,900px);display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:22px;background:var(--card);box-shadow:0 24px 80px #0009}.cosmetics-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:18px 18px 13px;border-bottom:1px solid var(--line)}.cosmetics-kicker{font-size:9px;font-weight:900;letter-spacing:.16em;color:var(--accent)}.cosmetics-modal-head h2{font-size:21px;margin:4px 0}.cosmetics-modal-head p{font-size:11px;color:var(--muted);margin:0}.cosmetics-close{width:36px;height:36px;flex:0 0 36px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text);font-size:16px}.cosmetics-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--panel)}.cosmetics-tabs button{min-height:40px;border:1px solid transparent;border-radius:11px;background:transparent;color:var(--muted);font-weight:800;font-size:12px}.cosmetics-tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}.cosmetics-modal-body{padding:14px;overflow-y:auto;overscroll-behavior:contain}.cosmetics-modal-body [hidden]{display:none!important}.cosmetics-section-title{display:grid;gap:3px;margin:2px 0 12px}.cosmetics-section-title b{font-size:14px}.cosmetics-section-title small{font-size:10px;color:var(--muted)}.cosmetics-grid{grid-template-columns:repeat(auto-fill,minmax(135px,1fr))!important;gap:10px!important;margin:0!important}.cosmetics-grid .cosmetic-card{padding:12px 9px;background:var(--panel);border-radius:15px}.cosmetics-grid .cosmetic-card .skin-avatar{width:64px!important;height:64px!important}.cosmetics-code-box{margin-top:16px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.cosmetics-code-box>b{font-size:12px}.cosmetics-modal .player-card-cosmetics-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.cosmetics-modal .player-card-mini{height:auto;aspect-ratio:2/1}.cosmetics-modal .player-card-mini b{position:relative;z-index:2;text-shadow:0 2px 5px #000}.cosmetics-empty{margin-top:12px;padding:12px;border-radius:12px;background:var(--panel);font-size:11px}
 /* Public top-player preview is deliberately just the player's profile card. */
-.leaderboard-nick-button{display:inline-block;width:auto;padding:0;border:0;background:transparent;color:inherit;text-align:left;font:inherit;font-weight:850;cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 45%,transparent);text-underline-offset:3px}.leaderboard-nick-button:hover{color:var(--accent)}.top-player-card-modal{position:relative;padding-top:24px}.top-player-card-close{position:absolute;top:-7px;right:-7px;z-index:5;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:var(--panel);color:var(--text);font-size:16px}.top-player-public-card{width:100%;aspect-ratio:2/1;min-height:150px;margin:0!important}.top-player-card-main{display:flex;align-items:center;gap:clamp(8px,2.4cqi,16px);min-width:0}.top-player-card-main>div:last-child{min-width:0}.top-player-card-main h2{font-size:clamp(15px,4cqi,25px)!important;margin:0 0 5px!important}.top-player-card-main span{display:block;font-size:clamp(9px,2cqi,13px);color:#ffffffc9;overflow-wrap:anywhere}.top-player-card-main em{display:inline-block;margin-top:5px;padding:3px 7px;border-radius:99px;background:#ffffff20;color:white;font-size:9px;font-style:normal;font-weight:900}.top-player-card-foot{display:flex;justify-content:space-between;gap:8px;color:#ffffffa8;font-size:clamp(8px,1.8cqi,11px)}
+.leaderboard-nick-button{display:inline-block;width:auto;padding:0;border:0;background:transparent;color:inherit;text-align:left;font:inherit;font-weight:850;cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 45%,transparent);text-underline-offset:3px}.leaderboard-nick-button:hover{color:var(--accent)}.top-player-card-modal{position:relative;padding-top:24px}.top-player-card-close{position:absolute;top:-7px;right:-7px;z-index:5;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:var(--panel);color:var(--text);font-size:16px}.top-player-public-card{width:100%;aspect-ratio:2/1;min-height:150px;margin:0!important}.top-player-card-main{display:flex;align-items:center;gap:clamp(8px,2.4cqi,16px);min-width:0}.top-player-card-main>div:last-child{min-width:0}.top-player-card-main h2{font-size:clamp(15px,4cqi,25px)!important;margin:0 0 5px!important}.top-player-card-main span{display:block;font-size:clamp(9px,2cqi,13px);color:#ffffffc9;overflow-wrap:anywhere}.top-player-card-main em{display:inline-block;margin-top:5px;padding:3px 7px;border-radius:99px;background:#ffffff20;color:white;font-size:9px;font-style:normal;font-weight:900}.top-player-card-foot{display:flex;justify-content:space-between;gap:8px;color:#ffffffa8;font-size:clamp(8px,1.8cqi,11px)}.top-player-profile-modal{padding-top:25px}.top-player-profile-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:13px}.top-player-profile-stats>div{min-width:0;padding:12px 9px;border:1px solid var(--line);border-radius:13px;background:var(--panel)}.top-player-profile-stats small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}.top-player-profile-stats b{display:block;font-size:clamp(11px,3vw,14px);overflow-wrap:anywhere}.top-player-profile-id{display:flex;justify-content:space-between;gap:8px;margin-top:10px;padding:11px 12px;border-radius:12px;background:var(--panel);color:var(--muted);font-size:11px}.top-player-profile-id span{color:var(--text);font-weight:800}
 @media(max-width:720px){.ui-editor-toolbar-compact{grid-template-columns:1fr auto}.ui-editor-toolbar-compact>label{grid-column:1/-1}.ui-editor-toolbar-actions{grid-column:1/-1}.ui-editor-toolbar-actions .btn{flex:1}.ui-editor-preview-scroll{height:65dvh;min-height:360px}.ui-editor-save-dock{left:8px;bottom:max(8px,env(safe-area-inset-bottom))}.cosmetics-modal-backdrop{padding:8px}.cosmetics-modal{max-height:92dvh;border-radius:17px}.cosmetics-modal-head{padding:14px}.cosmetics-modal-body{padding:10px}.cosmetics-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.top-player-public-card{min-height:145px}}
 @media(prefers-reduced-motion:reduce){.ui-editor-fields,.bp-fold>summary::after,.settings-panel>summary::after{transition:none!important}}
 </style>
